@@ -1,0 +1,112 @@
+/* Lumora Research Institute | Website style guide v1.0
+   Starter stylesheet, not a platform-specific theme.
+   Load Playfair Display (400, 600, 700) and Libre Baskerville (400, 700,
+   400 italic) using the site's font loader or licensed self-hosted web fonts.
+   No font binaries are included. Scope/merge these rules with the CMS theme.
+*/
+:root {
+  /* Core brand palette */
+  --raven-charcoal: #24211E;
+  --pine-green: #2F4637;
+  --umber-brown: #6B4F3A;
+  --clay-terracotta: #A46345;
+  --muted-ochre: #C49A5A;
+  --warm-parchment: #F3EBDD;
+  --mushroom-gray: #D8CDBF;
+  --ink: #1F1B18;
+  --star-sapphire: #46618E;
+
+  /* Functional additions: use white only where needed; dark clay for hover. */
+  --on-clay: #FFFFFF;
+  --clay-hover: #8B4E34;
+  --page-bg: var(--warm-parchment);
+  --surface: var(--mushroom-gray);
+  --text: var(--ink);
+  --heading: var(--pine-green);
+  --muted-text: var(--umber-brown);
+  --link: var(--pine-green);
+  --link-hover: var(--star-sapphire);
+  --focus: var(--star-sapphire);
+  --control-border: var(--umber-brown);
+  --primary-bg: var(--pine-green);
+  --primary-text: var(--warm-parchment);
+  --primary-hover: var(--raven-charcoal);
+  --outline-color: var(--pine-green);
+
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --size-body: 1.0625rem;
+  --size-h1: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  --size-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+  --size-h3: clamp(1.25rem, 1.1rem + .65vw, 1.5rem);
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem;
+  --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem;
+  --space-7: 3rem; --space-8: 4rem; --space-9: 6rem;
+  --radius: .375rem;
+  --max-site: 75rem;
+  --max-reading: 68ch;
+}
+
+/* Set these on the relevant section rather than changing the global palette. */
+.lumora-muted {
+  --page-bg: var(--mushroom-gray);
+  --surface: var(--warm-parchment);
+  --link-hover: var(--umber-brown); /* Sapphire fails AA for small text here. */
+}
+.lumora-dark {
+  --page-bg: var(--raven-charcoal);
+  --surface: var(--pine-green);
+  --text: var(--warm-parchment);
+  --heading: var(--warm-parchment);
+  --muted-text: var(--mushroom-gray);
+  --link: var(--warm-parchment);
+  --link-hover: var(--muted-ochre);
+  --focus: var(--muted-ochre);
+  --control-border: var(--mushroom-gray);
+  --primary-bg: var(--warm-parchment);
+  --primary-text: var(--pine-green);
+  --primary-hover: var(--mushroom-gray);
+  --outline-color: var(--warm-parchment);
+}
+body, .lumora-muted, .lumora-dark { background: var(--page-bg); color: var(--text); }
+body { margin: 0; font: 400 var(--size-body)/1.75 var(--font-body); }
+h1, h2, h3 { color: var(--heading); font-family: var(--font-heading); font-weight: 600; line-height: 1.18; margin: 0 0 var(--space-4); }
+h1 { font-size: var(--size-h1); }
+h2 { font-size: var(--size-h2); }
+h3 { font-size: var(--size-h3); line-height: 1.3; }
+p { margin: 0 0 var(--space-5); }
+a { color: var(--link); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+a:hover { color: var(--link-hover); }
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.lumora-wrap { box-sizing: border-box; width: min(100%, var(--max-site)); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.lumora-reading { max-width: var(--max-reading); }
+.lumora-section { padding-block: clamp(2.5rem, 7vw, 6rem); }
+.lumora-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5); }
+.lumora-meta, .lumora-nav, .lumora-label, .lumora-button, .lumora-field { font-family: var(--font-ui); }
+.lumora-meta { font-size: .875rem; line-height: 1.5; color: var(--muted-text); }
+.lumora-label { display: block; font-size: .9375rem; font-weight: 600; margin-bottom: var(--space-2); }
+.lumora-nav a { font-weight: 600; text-decoration: none; }
+.lumora-nav a:hover, .lumora-nav a[aria-current="page"] { text-decoration: underline; }
+.lumora-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .625rem 1.125rem; border: 1px solid transparent; border-radius: var(--radius); background: var(--primary-bg); color: var(--primary-text); font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.lumora-button:hover { background: var(--primary-hover); color: var(--primary-text); }
+.lumora-button--accent { background: var(--clay-terracotta); color: var(--on-clay); }
+.lumora-button--accent:hover { background: var(--clay-hover); color: var(--on-clay); }
+.lumora-button--outline { background: transparent; color: var(--outline-color); border-color: var(--outline-color); }
+.lumora-button--outline:hover { background: var(--primary-bg); color: var(--primary-text); }
+.lumora-button:disabled { opacity: .55; cursor: not-allowed; }
+.lumora-card { box-sizing: border-box; background: var(--page-bg); color: var(--text); border: 1px solid var(--surface); border-radius: var(--radius); padding: var(--space-5); }
+.lumora-card--quiet { background: var(--surface); --link-hover: var(--umber-brown); }
+.lumora-dark .lumora-card--quiet { --link-hover: var(--muted-ochre); }
+.lumora-field { box-sizing: border-box; width: 100%; min-height: 44px; padding: .625rem .75rem; font-size: 1rem; line-height: 1.5; color: var(--text); background: var(--page-bg); border: 1px solid var(--control-border); border-radius: var(--radius); }
+.lumora-field::placeholder { color: var(--muted-text); opacity: 1; }
+.lumora-field[aria-invalid="true"] { border: 2px solid var(--control-border); } /* Also provide explicit error text via aria-describedby. */
+.lumora-banner { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; object-position: center; }
+@media (max-width: 40rem) {
+  .lumora-grid { grid-template-columns: 1fr; }
+  .lumora-card { padding: var(--space-4); }
+  .lumora-banner { aspect-ratio: 2 / 1; } /* Review cropping at mobile widths. */
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumora-theme *, .lumora-theme *::before, .lumora-theme *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
